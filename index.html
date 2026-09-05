@@ -78,7 +78,8 @@
 // ——— configuration ———
 // Always-on cloud endpoint (Supabase edge function) — submissions work even
 // when the M&C laptop is offline; answers sync into the Brain from there.
-const ENDPOINT = "https://nmkjllosxsukurmffaix.supabase.co/functions/v1/pof-survey";
+const ENDPOINT = "https://mc.dextercyberlab.com/api/brain/survey";
+const WORKSPACE = "0701e6b9-2f0a-4474-9707-8e19e7e29b79";
 const TOKEN = "7f2c46221d59a04c5b689d66";
 
 const app = document.getElementById("app");
@@ -183,7 +184,7 @@ function renderSurvey(n, s) {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ token: TOKEN, name, topic: s.topic, set: n, answers }),
+        body: JSON.stringify({ token: TOKEN, workspace: WORKSPACE, name, topic: s.topic, set: n, answers }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
